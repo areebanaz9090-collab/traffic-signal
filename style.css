@@ -1,0 +1,163 @@
+/* Traffic signal checker app */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(to right, #62cddb, #bdc3c7);
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(1rem, 4vw, 2.5rem);
+}
+
+#signal-box {
+    width: 100%;
+    max-width: 420px;
+    padding: clamp(18px, 5vw, 32px);
+    border: 2px solid rgb(82, 168, 226);
+    border-radius: clamp(14px, 4vw, 22px);
+    background: linear-gradient(to left, rgb(212, 159, 159), rgba(100, 70, 206, 0.678));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(10px, 3vw, 16px);
+}
+
+#mainHeading {
+    color: rgb(71, 9, 57);
+    font-style: oblique;
+    text-decoration: underline;
+    text-decoration-color: rgba(5, 53, 72, 0.842);
+    font-size: clamp(15px, 4.5vw, 22px);
+    text-align: center;
+}
+
+/* ── Traffic Light Housing ── */
+.traffic {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(6px, 2vw, 10px);
+    background: #111;
+    padding: clamp(8px, 2.5vw, 14px);
+    border-radius: 14px;
+    border: 2px solid #333;
+}
+
+/* ── Individual Lights ── */
+.light {
+    width: clamp(34px, 9vw, 48px);
+    height: clamp(34px, 9vw, 48px);
+    border-radius: 50%;
+    opacity: 0.2;
+    transition: opacity 0.4s ease, box-shadow 0.4s ease;
+}
+
+.red-l {
+    background-color: #e74c3c;
+}
+
+.yellow-l {
+    background-color: #f1c40f;
+}
+
+.green-l {
+    background-color: #2ecc71;
+}
+
+/* ── Active Glow States ── */
+.red-l.active {
+    opacity: 1;
+    box-shadow: 0 0 10px #e74c3c,
+        0 0 25px #e74c3c,
+        0 0 50px #e74c3c;
+}
+
+.yellow-l.active {
+    opacity: 1;
+    box-shadow: 0 0 10px #f1c40f,
+        0 0 25px #f1c40f,
+        0 0 50px #f1c40f;
+}
+
+.green-l.active {
+    opacity: 1;
+    box-shadow: 0 0 10px #2ecc71,
+        0 0 25px #2ecc71,
+        0 0 50px #2ecc71;
+}
+
+/* ── Input ── */
+#signalInput {
+    width: 100%;
+    padding: clamp(10px, 3vw, 15px) clamp(12px, 3vw, 18px);
+    border-radius: 20px;
+    border: 2px solid maroon;
+    background-color: rgba(244, 235, 235, 0.333);
+    color: white;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: clamp(13px, 3.5vw, 15px);
+    outline: none;
+}
+
+#signalInput::placeholder {
+    color: rgba(27, 12, 12, 0.573);
+}
+
+/* ── Button ── */
+#Check {
+    width: 100%;
+    padding: clamp(9px, 2.5vw, 13px);
+    border-radius: 10px;
+    background-color: black;
+    color: white;
+    font-size: clamp(15px, 4vw, 20px);
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+#Check:hover {
+    opacity: 0.8;
+}
+
+#Check:active {
+    transform: scale(0.97);
+}
+
+/* ── Message ── */
+#message {
+    font-size: clamp(13px, 3.8vw, 17px);
+    font-weight: bold;
+    color: white;
+    text-align: center;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    min-height: 24px;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+#message.fade-out {
+    opacity: 0;
+}
+
+/* ── Responsive ── */
+@media (min-width: 600px) {
+    #signal-box {
+        max-width: 460px;
+    }
+}
+
+@media (min-width: 900px) {
+    #signal-box {
+        max-width: 500px;
+    }
+}

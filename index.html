@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Traffic Signal Checker</title>
+    <link rel="stylesheet" href="style.css" />
+    
+  </head>
+  <body>
+  
+    <!-- Traffic Signal Checker app  -->
+
+    <div id="signal-box">
+      <h1 id="mainHeading">Traffic Signal Checker</h1>
+
+      <div class="traffic">
+        <div class="light red-l" id="redLight"></div>
+        <div class="light yellow-l" id="yellowLight"></div>
+        <div class="light green-l" id="greenLight"></div>
+      </div>
+
+      <input
+        type="text"
+        id="signalInput"
+        placeholder="Enter traffic signal color"
+      />
+      <button onclick="signalChecker()" id="Check">Check</button>
+      <p id="message"></p>
+    </div>
+    <script async src="app.js"></script>
+  </body>
+</html
